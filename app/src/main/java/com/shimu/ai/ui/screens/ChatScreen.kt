@@ -32,7 +32,10 @@ import androidx.compose.ui.unit.dp
 import com.shimu.ai.ai.ChatMessage
 import com.shimu.ai.ai.GeminiProvider
 import com.shimu.ai.data.SettingsStore
-import com.shimu.ai.voice.Speaker\nimport com.shimu.ai.voice.Listener\nimport androidx.activity.compose.rememberLauncherForActivityResult\nimport androidx.activity.result.contract.ActivityResultContracts
+import com.shimu.ai.voice.Speaker
+import com.shimu.ai.voice.Listener
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.DisposableEffect
 import kotlinx.coroutines.launch
 
