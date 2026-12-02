@@ -32,7 +32,7 @@ import androidx.compose.ui.unit.dp
 import com.shimu.ai.ai.ChatMessage
 import com.shimu.ai.ai.GeminiProvider
 import com.shimu.ai.data.SettingsStore
-import com.shimu.ai.voice.Speaker
+import com.shimu.ai.voice.Speaker\nimport com.shimu.ai.voice.Listener\nimport androidx.activity.compose.rememberLauncherForActivityResult\nimport androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.DisposableEffect
 import kotlinx.coroutines.launch
 
@@ -53,6 +53,10 @@ fun ChatScreen() {
         if (messages.isNotEmpty()) listState.animateScrollToItem(messages.size - 1)
     }
 
+    var listenerRef: Listener? = null
+    val micLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
+        if (ok) listenerRef?.start() else error = "মাইকের অনুমতি দিতে হবে"
+    }
     fun send() {
         val text = input.trim()
         if (text.isEmpty() || loading) return
@@ -114,6 +118,12 @@ fun ChatScreen() {
                 modifier = Modifier.weight(1f),
                 maxLines = 4
             )
+            Button(onClick = {
+                if (listenerRef == null) {
+                    listenerRef = Listener(context, { t -> input = t; send() }, { e -> error = e })
+                }
+                micLauncher.launch(android.Manifest.permission.RECORD_AUDIO)
+            }, enabled = !loading) { Text("🎤") }
             Button(onClick = { send() }, enabled = !loading) { Text("পাঠান") }
         }
     }

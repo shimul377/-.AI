@@ -15,9 +15,9 @@ class Speaker(private val ctx: Context) {
                 val r = tts?.setLanguage(Locale("bn", "BD"))
                 ready = r != TextToSpeech.LANG_MISSING_DATA && r != TextToSpeech.LANG_NOT_SUPPORTED
                 tts?.setSpeechRate(0.95f)
-                tts?.setPitch(1.15f)
+                tts?.setPitch(1.3f)
                 val vs = tts?.voices?.filter { it.locale.language == "bn" }.orEmpty()
-                val pick = vs.firstOrNull { it.name.contains("female", true) }
+                val pick = vs.firstOrNull { it.name.contains("female", true) || it.name.contains("-bnc-", true) || it.name.contains("-bnd-", true) || it.name.endsWith("-network") }
                     ?: vs.firstOrNull { it.name.contains("bnd", true) || it.name.contains("bng-x-ban", true) }
                     ?: vs.firstOrNull()
                 if (pick != null) tts?.setVoice(pick)
