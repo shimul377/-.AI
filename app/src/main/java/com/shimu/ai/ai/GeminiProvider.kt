@@ -8,7 +8,7 @@ import java.net.HttpURLConnection
 import java.net.URL
 
 class GeminiProvider(private val apiKey: String, model: String) : AiProvider {
-    private val modelName = model.removePrefix("models/")
+    private val modelName = model.lowercase().removePrefix("models/").filter { it in "abcdefghijklmnopqrstuvwxyz0123456789-." }.ifEmpty { "gemini-flash-latest" }
 
     override suspend fun reply(history: List<ChatMessage>): Result<String> =
         withContext(Dispatchers.IO) {
