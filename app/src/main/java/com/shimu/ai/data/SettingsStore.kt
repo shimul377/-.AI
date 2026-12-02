@@ -14,6 +14,6 @@ class SettingsStore(ctx: Context) {
         set(v) { p.edit().putString("model", v.trim()).apply() }
 
     companion object {
-        const val DEFAULT_MODEL = "gemini-flash-latest"
+        const val DEFAULT_MODEL = "gemini-3.5-flash-lite"
     }
 }

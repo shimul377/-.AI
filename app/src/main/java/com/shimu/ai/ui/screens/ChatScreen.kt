@@ -32,12 +32,16 @@ import androidx.compose.ui.unit.dp
 import com.shimu.ai.ai.ChatMessage
 import com.shimu.ai.ai.GeminiProvider
 import com.shimu.ai.data.SettingsStore
+import com.shimu.ai.voice.Speaker
+import androidx.compose.runtime.DisposableEffect
 import kotlinx.coroutines.launch
 
 @Composable
 fun ChatScreen() {
     val context = LocalContext.current
     val store = remember { SettingsStore(context) }
+    val speaker = remember { Speaker(context) }
+    DisposableEffect(Unit) { onDispose { speaker.shutdown() } }
     val messages = remember { mutableStateListOf<ChatMessage>() }
     var input by remember { mutableStateOf("") }
     var loading by remember { mutableStateOf(false) }
@@ -64,7 +68,7 @@ fun ChatScreen() {
         scope.launch {
             val provider = GeminiProvider(store.apiKey, store.model)
             val result = provider.reply(snapshot)
-            result.onSuccess { messages.add(ChatMessage(false, it)) }
+            result.onSuccess { messages.add(ChatMessage(false, it)); speaker.speak(it) }
             result.onFailure { error = "সমস্যা: " + (it.message ?: "অজানা") }
             loading = false
         }
