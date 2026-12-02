@@ -15,6 +15,12 @@ class Speaker(private val ctx: Context) {
                 val r = tts?.setLanguage(Locale("bn", "BD"))
                 ready = r != TextToSpeech.LANG_MISSING_DATA && r != TextToSpeech.LANG_NOT_SUPPORTED
                 tts?.setSpeechRate(0.95f)
+                tts?.setPitch(1.15f)
+                val vs = tts?.voices?.filter { it.locale.language == "bn" }.orEmpty()
+                val pick = vs.firstOrNull { it.name.contains("female", true) }
+                    ?: vs.firstOrNull { it.name.contains("bnd", true) || it.name.contains("bng-x-ban", true) }
+                    ?: vs.firstOrNull()
+                if (pick != null) tts?.setVoice(pick)
                 if (!ready) {
                     Toast.makeText(ctx, "বাংলা ভয়েস পাওয়া যায়নি। Google Text-to-speech-এ বাংলা ভয়েস ডাউনলোড করুন।", Toast.LENGTH_LONG).show()
                 }
